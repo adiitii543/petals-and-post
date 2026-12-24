@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Envelope Not Found — Petals &amp; Post{% endblock %}
+
+{% block content %}
+<section class="not-found-section">
+  <div class="container not-found-card">
+    <div class="nf-icon" aria-hidden="true">✉️</div>
+    <h1>We couldn't find that envelope</h1>
+    <p>The link might be mistyped, or this letter has wandered off into the postbox.</p>
+    <div class="hero-actions" style="justify-content: center;">
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Browse Letter Wall</a>
+      <a href="{{ url_for('write') }}" class="btn btn-primary">Write a New Letter</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}A sealed letter for {{ note.recipient }} — Petals &amp; Post{% endblock %}
+{% block body_class %}page-view{% endblock %}
+
+{% block content %}
+<section class="reveal-section">
+  <div class="container reveal-container">
+    <div class="reveal-header">
+      <span class="eyebrow">
+        {% if note.is_anonymous %}From a secret sender{% else %}From {{ note.sender }}{% endif %}
+      </span>
+      <h1>For {{ note.recipient }}</h1>
+      <p class="reveal-hint" id="reveal-hint">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Click the wax seal to open your {{ 'letter' if note.format == 'letter' else 'short note' }}
+      </p>
+    </div>
+
+    <div class="reveal-stage">
+      <div id="reveal-envelope-mount"></div>
+    </div>
+
+    <div class="reveal-actions" id="reveal-actions">
+      <button type="button" class="btn btn-warmth" id="warmth-btn" data-slug="{{ note.slug }}">
+        <span class="heart-icon" aria-hidden="true">♥</span>
+        <span>Send Warmth</span>
+        <span class="warmth-count" id="warmth-count">{{ note.warmth_count }}</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="replay-btn" hidden>
+        Re-seal Envelope
+      </button>
+      <button type="button" class="btn btn-ghost" id="copy-page-link">
+        Copy Link
+      </button>
+      <a href="{{ url_for('write') }}" class="btn btn-primary">
+        Write One Back
+      </a>
+    </div>
+  </div>
+</section>
+
+<script id="note-data" type="application/json">{{ note | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/envelope.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const note = JSON.parse(document.getElementById("note-data").textContent);
+    const mount = document.getElementById("reveal-envelope-mount");
+    const hint = document.getElementById("reveal-hint");
+    const replayBtn = document.getElementById("replay-btn");
+    const copyBtn = document.getElementById("copy-page-link");
+    const warmthBtn = document.getElementById("warmth-btn");
+    const warmthCount = document.getElementById("warmth-count");
+
+    const widget = createInteractiveEnvelope(mount, note, {
+      size: "large",
+      onOpen: () => {
+        hint.textContent = "A keepsake sealed with flowers & warmth ✨";
+        hint.classList.add("is-opened");
+        replayBtn.hidden = false;
+      },
+      onReset: () => {
+        hint.innerHTML = '<span class="pulse-dot" aria-hidden="true"></span>Click the wax seal to open again';
+        hint.classList.remove("is-opened");
+        replayBtn.hidden = true;
+      }
+    });
+
+    replayBtn.addEventListener("click", () => widget.reset());
+    copyBtn.addEventListener("click", () => copyText(window.location.href, "Envelope link copied!"));
+
+    warmthBtn.addEventListener("click", async () => {
+      if (warmthBtn.classList.contains("is-sent")) {
+        showToast("Warmth already sent ♥");
+        return;
+      }
+      try {
+        const res = await fetch(`/api/notes/${encodeURIComponent(note.slug)}/warmth`, { method: "POST" });
+        const data = await res.json();
+        if (res.ok) {
+          warmthCount.textContent = data.warmth_count;
+          warmthBtn.classList.add("is-sent");
+          showToast("You sent warmth to this letter ♥");
+          spawnPetals(warmthBtn, 10);
+        }
+      } catch {
+        showToast("Could not send warmth right now.");
+      }
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Petals &amp; Post — Midnight Blue &amp; Ivory Sealed Letters{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <!-- Decorative watercolor botanical edge framing -->
+  <img src="{{ url_for('static', filename='img/floral-stem-left.jpg') }}" alt="" class="botanical-decor botanical-hero-left" aria-hidden="true" />
+  <img src="{{ url_for('static', filename='img/floral-corner-blue.jpg') }}" alt="" class="botanical-decor botanical-hero-right" aria-hidden="true" />
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow-lined">Digital Stationery &amp; Anonymous Notes</span>
+      <h1>
+        Some words deserve an <em>envelope</em>, not just a
+        <span class="headline-tail">
+          text.
+          <svg class="inline-heart-swirl" viewBox="0 0 116 26" width="96" height="22" fill="none" aria-hidden="true">
+            <path d="M2 15 C24 15 44 17 52 10 C57 4 49 1 46 6 C43 1 35 6 43 13 C52 20 82 14 114 12" stroke="var(--flourish)" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h1>
+      <p class="hero-subtitle">
+        Send a heartfelt letter or a sweet short note—anonymously or signed with your name.
+        Adorn it with a custom flower bouquet, warm emojis, and a gold wax seal, then watch them break it open.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('write') }}" class="btn btn-primary btn-lg">
+          Compose a Letter
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#wall" class="btn btn-secondary btn-lg">Explore the Wall</a>
+      </div>
+      <div class="hero-highlights">
+        <div class="highlight-item">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M10 17c-.25 0-7-4.1-7-9.2A3.9 3.9 0 0 1 10 5.4a3.9 3.9 0 0 1 7 2.4c0 5.1-6.75 9.2-7 9.2Z"/>
+          </svg>
+          <span>Live card preview</span>
+        </div>
+        <div class="highlight-item">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/>
+            <circle cx="10" cy="10" r="3.4"/>
+          </svg>
+          <span>Interactive wax seal</span>
+        </div>
+        <div class="highlight-item">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M10 2c.4 4.2 3.8 7.6 8 8-4.2.4-7.6 3.8-8 8-.4-4.2-3.8-7.6-8-8 4.2-.4 7.6-3.8 8-8Z"/>
+          </svg>
+          <span>Anonymous or signed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-showcase">
+      <div class="showcase-halo" aria-hidden="true"></div>
+
+      <!-- Vintage circular botanical postmark stamp -->
+      <div class="postmark-badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="108" height="108">
+          <defs>
+            <path id="pmTop" d="M 20,60 A 40,40 0 1,1 100,60"/>
+            <path id="pmBot" d="M 100,60 A 40,40 0 1,1 20,60"/>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--navy)" stroke-width="1.2" opacity="0.55"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="var(--navy)" stroke-width="0.9" opacity="0.45"/>
+          <text font-size="8.5" font-weight="700" letter-spacing="2.2" fill="var(--navy)" opacity="0.7">
+            <textPath href="#pmTop" startOffset="50%" text-anchor="middle">PETALS &amp; POST</textPath>
+          </text>
+          <text font-size="7.2" font-weight="600" letter-spacing="1.8" fill="var(--navy)" opacity="0.55">
+            <textPath href="#pmBot" startOffset="50%" text-anchor="middle">WITH LOVE</textPath>
+          </text>
+          <path d="M60 76V46M60 58c-8-2-10-8-10-8s7-1 10 8ZM60 54c7-3 9-9 9-9s-6 0-9 9ZM60 66c-7-1-9-7-9-7s6-1 9 7ZM60 63c7-2 9-8 9-8s-6 0-9 8Z" stroke="var(--navy)" stroke-width="1.3" fill="none" opacity="0.65" stroke-linecap="round"/>
+        </svg>
+        <svg class="postmark-waves" viewBox="0 0 60 32" width="54" height="28" fill="none">
+          <path d="M2 6Q16 1 30 6T58 6M2 14Q16 9 30 14T58 14M2 22Q16 17 30 22T58 22" stroke="var(--navy)" stroke-width="1.1" opacity="0.38" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Drawn floating doodles -->
+      <svg class="hero-doodle doodle-heart-1" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+        <path d="M14 23C11 20 4 15.2 4 9.8A4.8 4.8 0 0 1 14 7.5a4.8 4.8 0 0 1 10 2.3C24 15.2 17 20 14 23Z" stroke="var(--periwinkle)" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <svg class="hero-doodle doodle-spark-1" viewBox="0 0 24 24" width="18" height="18" fill="var(--gold)" aria-hidden="true">
+        <path d="M12 2c.4 4.8 5.2 9.6 10 10-4.8.4-9.6 5.2-10 10-.4-4.8-5.2-9.6-10-10 4.8-.4 9.6-5.2 10-10Z"/>
+      </svg>
+
+      <div class="hero-env-stage" id="hero-envelope-stage" data-featured="{{ featured.slug if featured else '' }}">
+        <div id="hero-envelope-mount"></div>
+        <p class="showcase-hint" id="hero-hint">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Click the gold wax seal to open this envelope
+        </p>
+        {% if featured %}
+        <div class="hero-env-actions">
+          <a href="{{ url_for('view_note', slug=featured.slug) }}" class="text-link">Open full page ↗</a>
+          <button type="button" class="text-link" id="hero-reset-btn" hidden>Re-seal envelope</button>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-strip">
+  <div class="container features-grid">
+    <article class="feature-pill">
+      <div class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="M3 6.5L12 13l9-6.5"/>
+        </svg>
+      </div>
+      <div class="feature-copy">
+        <h3>Short Note or Full Letter</h3>
+        <p>Write a quick two-line reminder, a heartfelt letter, or a keepsake on textured ivory paper.</p>
+      </div>
+      <img src="{{ url_for('static', filename='img/anemone-ivory.jpg') }}" alt="" class="feature-botanical" aria-hidden="true" />
+    </article>
+
+    <article class="feature-pill">
+      <div class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="8" r="2.6"/>
+          <circle cx="15.8" cy="10.8" r="2.6"/>
+          <circle cx="14.4" cy="15.3" r="2.6"/>
+          <circle cx="9.6" cy="15.3" r="2.6"/>
+          <circle cx="8.2" cy="10.8" r="2.6"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="feature-copy">
+        <h3>Bouquets, Emojis &amp; Fonts</h3>
+        <p>Build a 3–6 flower bouquet, pick from 10 color palettes, custom washes, and 12 letter fonts.</p>
+      </div>
+      <img src="{{ url_for('static', filename='img/floral-corner-blue.jpg') }}" alt="" class="feature-botanical feature-botanical-blue" aria-hidden="true" />
+    </article>
+
+    <article class="feature-pill">
+      <div class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 3c.5 4.6 4.4 8.5 9 9-4.6.5-8.5 4.4-9 9-.5-4.6-4.4-8.5-9-9 4.6-.5 8.5-4.4 9-9Z"/>
+        </svg>
+      </div>
+      <div class="feature-copy">
+        <h3>Interactive Reveal Link</h3>
+        <p>Every message gets its own wax-sealed link—or rests on the community postbox wall.</p>
+      </div>
+      <div class="feature-seal-decor" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52">
+          <path d="M32 4C39 3 45 7 50 11C56 15 60 22 60 31C61 40 56 49 48 54C41 59 32 61 23 58C14 55 7 48 5 39C2 30 5 20 12 13C18 7 25 5 32 4Z" fill="#C9A255"/>
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#8C6726" stroke-width="1.6" opacity="0.55"/>
+          <path d="M32 40c-.3 0-7-4.4-7-9.6A4.1 4.1 0 0 1 32 28a4.1 4.1 0 0 1 7 2.4c0 5.2-6.7 9.6-7 9.6Z" fill="#FFF8E8" opacity="0.88"/>
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Community Postbox Wall -->
+<section class="wall-section" id="wall">
+  <div class="container">
+    <div class="wall-header wall-header-full">
+      <div>
+        <span class="eyebrow eyebrow-lined">Community Postbox</span>
+        <h2>
+          Sealed Letters Waiting to Be Opened
+          <svg class="section-flourish" viewBox="0 0 72 20" width="58" height="16" fill="none" aria-hidden="true">
+            <path d="M2 12 C18 12 28 14 34 8 C38 3 31 1 28 5 C24 1 19 6 26 11 C34 16 54 11 70 10" stroke="var(--flourish)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </h2>
+      </div>
+
+      <div class="wall-controls">
+        <div class="filter-tabs" role="tablist" aria-label="Filter messages">
+          <button type="button" class="filter-tab is-active" data-filter="all">All</button>
+          <button type="button" class="filter-tab" data-filter="letter">Letters</button>
+          <button type="button" class="filter-tab" data-filter="short">Short Notes</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="9" r="6"/>
+            <path d="M13.5 13.5L17 17" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="wall-search" placeholder="Search recipient or note…" aria-label="Search letters" />
+        </div>
+        <a href="{{ url_for('write') }}" class="btn btn-primary btn-sm">Write Your Own Letter →</a>
+      </div>
+    </div>
+
+    <div class="notes-grid" id="notes-grid"></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <p>No sealed envelopes match that search yet.</p>
+      <a href="{{ url_for('write') }}" class="btn btn-primary btn-sm">Write the first one</a>
+    </div>
+  </div>
+</section>
+
+<script id="initial-notes-data" type="application/json">{{ notes | tojson }}</script>
+<script id="featured-note-data" type="application/json">{{ featured | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/envelope.js') }}?v=3"></script>
+<script src="{{ url_for('static', filename='js/index.js') }}?v=3"></script>
+{% endblock %}

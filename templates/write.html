@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Compose a Sealed Letter — Petals &amp; Post{% endblock %}
+{% block body_class %}page-write{% endblock %}
+
+{% block content %}
+<section class="studio-section">
+  <div class="container">
+    <div class="studio-heading">
+      <div>
+        <span class="eyebrow">Stationery Studio</span>
+        <h1>Craft Your Message</h1>
+      </div>
+      <p class="studio-sub">Every choice updates your live card preview instantly.</p>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Composer Form -->
+      <form id="compose-form" class="composer-panel" novalidate>
+        <!-- Format -->
+        <div class="form-group">
+          <label class="field-label">Message Format</label>
+          <div class="segmented" role="radiogroup" aria-label="Message format">
+            <button type="button" class="seg-btn is-active" data-format="letter">
+              <span class="seg-icon" aria-hidden="true">📜</span>
+              <span>Full Letter</span>
+            </button>
+            <button type="button" class="seg-btn" data-format="short">
+              <span class="seg-icon" aria-hidden="true">💌</span>
+              <span>Short Message</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recipient & Sender -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-recipient" class="field-label">For (Recipient)</label>
+            <input type="text" id="input-recipient" maxlength="60" placeholder="e.g., Maya, Mom, My Future Self" value="Maya" />
+          </div>
+          <div class="form-group">
+            <div class="label-between">
+              <label for="input-sender" class="field-label">From</label>
+              <label class="toggle-inline">
+                <input type="checkbox" id="input-anonymous" />
+                <span>Send anonymously</span>
+              </label>
+            </div>
+            <input type="text" id="input-sender" maxlength="50" placeholder="Your name" value="" />
+          </div>
+        </div>
+
+        <!-- Greeting (Letter mode) -->
+        <div class="form-group letter-only" id="group-greeting">
+          <label for="input-greeting" class="field-label">Opening Greeting</label>
+          <input type="text" id="input-greeting" maxlength="80" placeholder="e.g., My dearest," value="My dearest Maya," />
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+          <div class="label-between">
+            <label for="input-message" class="field-label">Your Message</label>
+            <span class="char-counter" id="char-counter">0 / 2000</span>
+          </div>
+          <textarea id="input-message" rows="5" maxlength="2000" placeholder="Pour your heart out, or leave a gentle reminder…"></textarea>
+        </div>
+
+        <!-- Closing (Letter mode) -->
+        <div class="form-group letter-only" id="group-closing">
+          <label for="input-closing" class="field-label">Sign-off Line</label>
+          <input type="text" id="input-closing" maxlength="80" placeholder="e.g., Always yours," value="Warmly yours," />
+        </div>
+
+        <!-- Bouquet Builder (3–6 Flowers!) -->
+        <div class="studio-card-box">
+          <div class="label-between">
+            <label class="field-label">💐 Bouquet Builder <span class="muted">(build with 3–6 stems)</span></label>
+            <span class="bouquet-status-pill" id="flower-count">4 / 6 stems · Ready</span>
+          </div>
+          <p class="box-hint">Tap any flower to add a stem—repeats are welcome for a lush bouquet!</p>
+
+          <div class="bouquet-presets" id="bouquet-presets"></div>
+
+          <div class="flower-picker" id="flower-picker"></div>
+
+          <div class="bouquet-tray-wrap">
+            <div class="label-between">
+              <span class="mini-label">Your Selected Bouquet</span>
+              <button type="button" class="text-link-sm" id="clear-flowers">Clear all</button>
+            </div>
+            <div class="selected-bouquet" id="selected-bouquet"></div>
+          </div>
+
+          <div class="studio-subrow">
+            <div class="layout-pills" id="flower-layout-picker" aria-label="Flower placement">
+              <button type="button" class="mini-pill is-active" data-layout="bouquet">Hand-Tied Bouquet</button>
+              <button type="button" class="mini-pill" data-layout="corners">Corners</button>
+              <button type="button" class="mini-pill" data-layout="frame">Botanical Frame</button>
+            </div>
+            <label class="inline-color-chip" title="Bouquet ribbon color">
+              <span>Ribbon</span>
+              <input type="color" id="color-ribbon" value="#B96B78" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Emojis -->
+        <div class="form-group">
+          <div class="label-between">
+            <label class="field-label">Decorative Emojis <span class="muted">(up to 6)</span></label>
+            <button type="button" class="text-link-sm" id="clear-emojis">Clear</button>
+          </div>
+          <div class="emoji-tray" id="emoji-tray"></div>
+          <div class="selected-emojis" id="selected-emojis"></div>
+        </div>
+
+        <!-- Color Theory Studio -->
+        <div class="studio-card-box">
+          <div class="label-between">
+            <label class="field-label">🎨 Color Studio <span class="muted">(10 palettes + custom)</span></label>
+            <button type="button" class="text-link-sm" id="reset-colors-btn">Reset to palette</button>
+          </div>
+
+          <div class="theme-picker" id="theme-picker"></div>
+
+          <div class="form-group" style="margin-top: 6px;">
+            <span class="mini-label">Paper Color Wash</span>
+            <div class="pill-grid-4" id="bg-style-picker"></div>
+          </div>
+
+          <div class="form-group" style="margin-top: 4px;">
+            <span class="mini-label">Fine-Tune Custom Colors</span>
+            <div class="custom-color-grid">
+              <label class="color-swatch-input">
+                <input type="color" id="color-card-bg" value="#FDF6F5" />
+                <span>Paper</span>
+              </label>
+              <label class="color-swatch-input">
+                <input type="color" id="color-card-ink" value="#361F25" />
+                <span>Ink</span>
+              </label>
+              <label class="color-swatch-input">
+                <input type="color" id="color-env" value="#C98A95" />
+                <span>Envelope</span>
+              </label>
+              <label class="color-swatch-input">
+                <input type="color" id="color-accent" value="#5E7A65" />
+                <span>Accent</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper & Font -->
+        <div class="form-group">
+          <label class="field-label">Paper Texture</label>
+          <div class="pill-grid-4" id="paper-picker"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Letter Font <span class="muted">(12 handcrafted styles)</span></label>
+          <div class="font-picker-grid" id="font-picker"></div>
+        </div>
+
+        <!-- Wax Seal Designer -->
+        <div class="studio-card-box">
+          <div class="label-between">
+            <label class="field-label">Wax Seal Designer</label>
+            <div id="seal-mini-preview" class="seal-mini-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <span class="mini-label">Seal Shape</span>
+            <div class="seal-shape-picker" id="seal-shape-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <span class="mini-label">Wax Finish</span>
+            <div class="pill-grid-4" id="seal-style-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <span class="mini-label">Wax Color</span>
+            <div class="seal-colors" id="seal-color-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <span class="mini-label">Embossed Emblem</span>
+            <div class="seal-emblems" id="seal-emblem-picker"></div>
+          </div>
+        </div>
+
+        <!-- Visibility -->
+        <div class="form-group visibility-box">
+          <label class="switch-row">
+            <div>
+              <strong>Show on Public Letter Wall</strong>
+              <p>Turn off to keep it private—only people with the link can open it.</p>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="input-public" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">
+          <span>Seal &amp; Create Envelope</span>
+          <span aria-hidden="true">💌</span>
+        </button>
+      </form>
+
+      <!-- Live Card Preview -->
+      <aside class="preview-column" aria-label="Live card preview">
+        <div class="preview-sticky">
+          <div class="preview-topbar">
+            <div class="preview-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Live Preview
+            </div>
+            <div class="preview-mode-toggle" role="tablist">
+              <button type="button" class="preview-tab is-active" data-preview="card">Open Card</button>
+              <button type="button" class="preview-tab" data-preview="envelope">Sealed Envelope</button>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <div id="live-card-mount" class="preview-mount"></div>
+            <div id="live-envelope-mount" class="preview-mount" hidden></div>
+          </div>
+
+          <p class="preview-caption" id="preview-caption">
+            Updates live as you build your bouquet, mix colors &amp; design your wax seal.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal-backdrop" id="success-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-seal-burst" id="modal-seal-badge"></div>
+    <h2 id="modal-title">Your letter is sealed &amp; ready</h2>
+    <p class="modal-sub">Share this secret envelope link with <strong id="modal-recipient">your loved one</strong> so they can break the wax seal and read your message.</p>
+
+    <div class="share-link-box">
+      <input type="text" id="share-url-input" readonly aria-label="Shareable letter link" />
+      <button type="button" class="btn btn-primary btn-sm" id="copy-share-btn">Copy Link</button>
+    </div>
+
+    <div class="modal-actions">
+      <a href="#" class="btn btn-secondary" id="open-letter-btn">Open Envelope Now</a>
+      <a href="{{ url_for('index') }}#wall" class="btn btn-ghost">Back to Wall</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/write.js') }}?v=3"></script>
+{% endblock %}
