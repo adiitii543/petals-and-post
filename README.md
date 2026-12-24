@@ -1,11 +1,22 @@
-# Petals & Post
+# Petals & Post 💌
 
-A warm, color-theory-crafted Python (Flask) web application where anyone can drop a heartfelt **full letter** or **short message** for their loved ones—**anonymously or with their name**—adorned with hand-drawn botanical flowers, emojis, custom paper textures, calligraphy fonts, and wax seals.
+**Live Website:** [https://petals-and-post.onrender.com](https://petals-and-post.onrender.com)
+
+A **Midnight Blue + Ivory** Python (Flask) web application where anyone can drop a heartfelt **full letter** (`2000` chars) or **short message** (`800` chars) for their loved ones—**anonymously or with their name**—adorned with hand-tied botanical bouquets, emojis, custom color washes, handcrafted fonts, and embossed wax seals.
+
+## Live Links
+- **Home / Letter Wall:** [https://petals-and-post.onrender.com](https://petals-and-post.onrender.com)
+- **Compose Studio:** [https://petals-and-post.onrender.com/write](https://petals-and-post.onrender.com/write)
+- **Sample Sealed Envelope:** [https://petals-and-post.onrender.com/m/midnight-promise](https://petals-and-post.onrender.com/m/midnight-promise)
 
 ## Major Features
-
-1. **Interactive Envelope Animation**: Recipients land on a sealed 3D envelope stamped with a custom embossed wax seal. Clicking it bursts petals & sparkles, pops the wax seal, flips open the top flap in 3D, slides the card out, and expands into the full personalized letter. Includes a **Re-seal Envelope** button to replay anytime and a **Send Warmth** heart counter.
-2. **Live Card Preview**: While composing at `/write`, every keystroke, flower, emoji, color palette, font, paper texture, recipient, and signature updates instantaneously in a sticky live preview (toggleable between **Open Card** and **Sealed Envelope**).
+1. **Interactive 3D Envelope Animation:** Recipients land on a textured sealed envelope stamped with a custom wax seal and hanging `With Love ♡` tag. Clicking breaks the seal with floating petals and sparkles, flips the flap open in 3D, slides the card upward, and reveals the full personalized letter—with **Re-seal Envelope** replay and a **Send Warmth** counter.
+2. **Live Card Preview:** While composing at `/write`, every word, flower stem, emoji, color palette, wash, font, paper texture, recipient, and wax seal updates instantaneously in a sticky preview (toggle between **Open Card** and **Sealed Envelope**).
+3. **Bouquet Builder (3–6 Flowers):** Mix up to 6 botanical stems (repeats welcome!), pick one-click bouquet presets, and customize the ribbon bow color.
+4. **Color Studio & Dark Mode:** 10 harmonized color-theory palettes, 4 paper color washes (*Solid*, *Soft Ombré*, *Corner Glow*, *Watercolor*), custom color pickers, plus an **Ivory ↔ Midnight Blue** site-wide theme toggle.
+5. **12 Handcrafted Letter Fonts:** *Editorial*, *Classic Book*, *Handwritten*, *Calligraphy*, *Royal Script*, *Parisian*, *Feather Pen*, *Marker Note*, *Scrapbook*, *Notebook*, *Typewriter*, and *Regal Serif*.
+6. **Wax Seal Designer:** 5 shapes (*Wavy Wax*, *Round*, *Heart*, *Hexagon*, *Diamond*) × 4 finishes (*Glossy*, *Matte*, *Gold Rim*, *Marbled*) × 9 embossed emblems + custom wax colors.
+7. **Responsive Design:** Mobile-friendly layouts with a slide-down navigation drawer and subtle watercolor botanical framing.
 
 ## Run Locally
 
@@ -15,10 +26,3 @@ python app.py
 ```
 
 Open `http://127.0.0.1:5000`.
-
-## Deploy Live (Free Hosting)
-
-This repo includes `requirements.txt` and `Procfile`, ready for **Render**, **Railway**, or **PythonAnywhere**:
-
-- **Render / Railway**: Connect the folder as a Python Web Service with start command `gunicorn app:app --bind 0.0.0.0:$PORT`.
-- **Environment variables** (optional): `PORT` (default `5000`), `DATA_DIR` (directory for `petals.db`).
