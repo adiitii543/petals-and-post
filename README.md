@@ -1,6 +1,6 @@
 # Petals & Post 💌
 
-**Live Website (Always On — Firebase Hosting):** [https://petals-and-post-letters.web.app](https://petals-and-post-letters.web.app)
+**Live Website:** [https://petals-and-post-letters.web.app](https://petals-and-post-letters.web.app)
 
 A **Midnight Blue + Ivory** Python (Flask) web application where anyone can drop a heartfelt **full letter** (`2000` chars) or **short message** (`800` chars) for their loved ones—**anonymously or with their name**—adorned with hand-tied botanical bouquets, emojis, custom color washes, handcrafted fonts, and embossed wax seals.
 
@@ -8,7 +8,6 @@ A **Midnight Blue + Ivory** Python (Flask) web application where anyone can drop
 - **Home / Letter Wall:** [https://petals-and-post-letters.web.app](https://petals-and-post-letters.web.app)
 - **Compose Studio:** [https://petals-and-post-letters.web.app/write](https://petals-and-post-letters.web.app/write)
 - **Sample Sealed Envelope:** [https://petals-and-post-letters.web.app/m/midnight-promise](https://petals-and-post-letters.web.app/m/midnight-promise)
-- **Python/Flask Mirror (Render):** [https://petals-and-post.onrender.com](https://petals-and-post.onrender.com)
 
 ## Major Features
 1. **Interactive 3D Envelope Animation:** Recipients land on a textured sealed envelope stamped with a custom wax seal and hanging `With Love ♡` tag. Clicking breaks the seal with floating petals and sparkles, flips the flap open in 3D, slides the card upward, and reveals the full personalized letter—with **Re-seal Envelope** replay and a **Send Warmth** counter.
